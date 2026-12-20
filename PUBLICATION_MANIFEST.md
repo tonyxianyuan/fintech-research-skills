@@ -7,7 +7,7 @@ release-remediation work.
 ## Publish (original code, docs, templates and synthetic examples)
 
 - `.gitignore`, `LICENSE`, `DATA_LICENSE.md`, `PUBLICATION_MANIFEST.md`
-- `README.md`, `CONTRIBUTING.md`, `requirements.txt`, `pytest.ini`
+- `README.md`, `README-ch-CN.md`, `requirements.txt`, `pytest.ini`
 - `docs/` (`docs/architecture_overview.md`)
 - `skills/financial-calculator/` (all source and references)
 - `skills/financial-statement-analyzer/` (all source, references and assets)
@@ -51,5 +51,5 @@ checks with `python -m pytest tests/integration --run-real-reports`.
 3. Confirm `git status --ignored` shows no report/data/cache/agent files staged.
 4. Review third-party dependencies and notices (`pypdf` is installed separately).
 5. Confirm `LICENSE` and `DATA_LICENSE.md` match the intended release scope.
-6. Confirm `README.md`, `CONTRIBUTING.md` and `docs/architecture_overview.md`
+6. Confirm `README.md`, `README-ch-CN.md` and `docs/architecture_overview.md`
    describe the current code and use verified commands.

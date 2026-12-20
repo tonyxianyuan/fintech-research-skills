@@ -8,7 +8,7 @@
 
 一套基于可复用 AI Skills 与 Python 构建的模块化、离线优先（Offline-First）金融研究工具包。
 
-**快速导航：** [Skill 契约文档](skills/) · [架构总览](docs/architecture_overview.md) · [贡献指南](CONTRIBUTING.md) · [数据许可说明](DATA_LICENSE.md)
+**快速导航：** [Skill 契约文档](skills/) · [架构总览](docs/architecture_overview.md) · [数据许可说明](DATA_LICENSE.md)
 
 ---
 
@@ -348,9 +348,9 @@ python -m pytest
 ```text
 .
 ├── README.md
+├── README-ch-CN.md
 ├── LICENSE                              # 原创项目代码的 MIT 许可证
 ├── DATA_LICENSE.md                      # 第三方数据与输出边界说明
-├── CONTRIBUTING.md
 ├── PUBLICATION_MANIFEST.md              # 发布包含/排除清单说明
 ├── requirements.txt                     # pypdf（运行时）与 pytest（测试）
 ├── pytest.ini                           # 测试路径与 Skill pythonpath 配置
@@ -417,15 +417,7 @@ python -m pytest
 
 ---
 
-## 13. 贡献指南
-
-欢迎参与贡献。请参阅 [`CONTRIBUTING.md`](CONTRIBUTING.md) 了解开发环境配置、代码与文档规范、金融正确性要求，以及新增计算项或数据源的规则。
-
-**提交限制：** 请勿提交 API 凭证、私有数据、未经许可的市场数据集、未获授权的受版权保护财务报告或真实公司黄金基准数据集。任何涉及计算逻辑、解析器、标准化规则或校验行为的变更均应附带回归测试。
-
----
-
-## 14. 开源许可
+## 13. 开源许可
 
 原创项目代码、文档、测试与合成示例采用 [MIT 许可证](LICENSE)（Copyright © 2026 Xiangtong Yuan）。
 
@@ -433,7 +425,7 @@ MIT 许可证不涵盖第三方年度报告、申报文件、市场数据集、�
 
 ---
 
-## 15. 免责声明
+## 14. 免责声明
 
 本项目仅用于教育与研究目的，不提供个性化投资、财务、法律或税务建议，也不生成买入、卖出或持有评级。
 

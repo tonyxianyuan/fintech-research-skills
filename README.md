@@ -1,6 +1,6 @@
 <div align="center">
 
-**English** | [简体中文](README-ch-CN.md)
+**English** | [Simplified Chinese](README-ch-CN.md)
 
 </div>
 
@@ -8,7 +8,7 @@
 
 A modular, offline-first financial research toolkit built with reusable AI Skills and Python.
 
-**Quick Links:** [Skill Contracts](skills/) · [Architecture Overview](docs/architecture_overview.md) · [Contributing](CONTRIBUTING.md) · [Data Licensing](DATA_LICENSE.md)
+**Quick Links:** [Skill Contracts](skills/) | [Architecture Overview](docs/architecture_overview.md) | [Data Licensing](DATA_LICENSE.md)
 
 ---
 
@@ -16,10 +16,10 @@ A modular, offline-first financial research toolkit built with reusable AI Skill
 
 **FinTech Research Skills** provides four reusable AI Skills designed for deterministic, auditable financial research:
 
-1. **Financial Calculator** — Deterministic financial calculations with auditable outputs.
-2. **Financial Statement Analyzer** — Extraction, normalization, validation, and analysis of financial statements and annual reports.
-3. **Stock Comparison** — Fundamental, valuation, historical performance, and risk comparison across US-listed and Hong Kong-listed companies.
-4. **Financial Research Assistant** — Offline workflow orchestration, evidence tracking, result verification, and report generation across the underlying Skills.
+1. **Financial Calculator** - Deterministic financial calculations with auditable outputs.
+2. **Financial Statement Analyzer** - Extraction, normalization, validation, and analysis of financial statements and annual reports.
+3. **Stock Comparison** - Fundamental, valuation, historical performance, and risk comparison across US-listed and Hong Kong-listed companies.
+4. **Financial Research Assistant** - Offline workflow orchestration, evidence tracking, result verification, and report generation across the underlying Skills.
 
 ### Separation of Interpretation and Computation
 
@@ -46,7 +46,7 @@ The Python packages contain **no LLM logic** and require **no LLM API keys**. Th
 
 ## 3. Architecture
 
-The repository is structured as four standard Python packages under `skills/<skill>/scripts/`. Inter-Skill reuse is achieved via direct Python imports of public APIs through thin adapters—there is no proprietary Skill-to-Skill invocation protocol, and no Skill duplicates formulas, parsers, or normalization logic from another.
+The repository is structured as four standard Python packages under `skills/<skill>/scripts/`. Inter-Skill reuse is achieved via direct Python imports of public APIs through thin adapters - there is no proprietary Skill-to-Skill invocation protocol, and no Skill duplicates formulas, parsers, or normalization logic from another.
 
 | Layer | Responsibility |
 | :--- | :--- |
@@ -100,7 +100,7 @@ For detailed execution flows, contracts, and extension points, see [`docs/archit
 
 ### Prerequisites
 
-- **Python 3.10 or newer** *(Note: this release review was verified on Python 3.13.14; Python 3.10–3.12 interpreters were not available in that environment.)*
+- **Python 3.10 or newer** *(Note: this release review was verified on Python 3.13.14; Python 3.10-3.12 interpreters were not available in that environment.)*
 - **Git**
 - **Dependencies (`requirements.txt`):** `pypdf>=5.0` (runtime, for PDF text extraction only) and `pytest>=7.0` (testing).
 
@@ -167,7 +167,7 @@ print(Calculator.value("wacc", {
 
 ### Example 2: Financial Statement Analyzer
 
-**Inputs:** `examples/stock-comparison/aaa_financials.json` — a bundled synthetic normalized financial statement payload for "Alpha Demo Inc." (US GAAP, USD, FY2025 and FY2024).
+**Inputs:** `examples/stock-comparison/aaa_financials.json` - a bundled synthetic normalized financial statement payload for "Alpha Demo Inc." (US GAAP, USD, FY2025 and FY2024).
 
 ```bash
 python skills/financial-statement-analyzer/scripts/analyze.py --input examples/stock-comparison/aaa_financials.json --ticker AAA --market US --format markdown --output fsa_report.md
@@ -239,7 +239,7 @@ This toolkit does not automatically download stock prices, financial reports, be
 
 - **Modular Skills:** Each Skill is self-contained under `skills/<skill>/` with a `SKILL.md` contract, `references/` documentation, a CLI entry point, and an importable Python package.
 - **Reusable Public Python APIs:** Downstream Skills call upstream public classes and functions through thin adapters rather than duplicating business logic.
-- **Deterministic Execution:** Identical inputs and options always produce identical outputs—free from randomness, network calls, or hidden model behavior.
+- **Deterministic Execution:** Identical inputs and options always produce identical outputs - free from randomness, network calls, or hidden model behavior.
 - **Structured JSON Interfaces:** Outputs are strictly JSON-compatible. The Financial Calculator uses a standard result envelope (`calculation`, `inputs`, `result`, `units`, `formula`, `assumptions`), while other Skills return versioned result objects carrying `schema_version`.
 - **Strict Input Validation:** Types, numeric ranges, units, currencies, periods, and file paths are validated upfront, returning typed structured errors and documented CLI exit codes.
 - **Provenance & Evidence Tracking:** Extracted statement values retain source page/sheet, raw label/value, mapping method, and sign handling; the Financial Research Assistant binds findings directly to `EV###` evidence records.
@@ -271,10 +271,10 @@ The **Evidence Registry** is populated during execution and audited prior to rep
 Unknown fields, unsupported task or analysis types, non-finite numbers, callables, modules, expressions, and shell commands are strictly rejected. Local paths must use supported file extensions and resolve within `base_dir` (the plan file's directory for CLI runs).
 
 `research.py` CLI exit codes:
-- `0` — `completed`
-- `1` — `failed` or invalid configuration
-- `2` — `needs_input`
-- `3` — `partial`
+- `0` - `completed`
+- `1` - `failed` or invalid configuration
+- `2` - `needs_input`
+- `3` - `partial`
 
 ---
 
@@ -286,7 +286,7 @@ Run the test suite with `pytest`:
 python -m pytest
 ```
 
-**Latest Verified Run** *(2026-12-20 · Python 3.13.14 · pytest 9.2.0)*:
+**Latest Verified Run** *(2026-12-20 | Python 3.13.14 | pytest 9.2.0)*:
 
 | Collected | Passed | Failed | Skipped |
 | :---: | :---: | :---: | :---: |
@@ -325,7 +325,7 @@ The public test suite uses synthetic data exclusively. The optional local integr
 - Average-balance ratios (ROA, ROE, DuPont, turnover) are skipped when the prior comparable balance is unavailable; ending balances require `--balance-basis ending`.
 - `quick_ratio` is skipped when inventory is unavailable; `cash_conversion` requires positive net income; lease liabilities are excluded from `total_debt`; a partially derived `total_debt` is marked incomplete.
 - CAS support is a documented baseline for common line items rather than exhaustive coverage of all CAS presentation variants; ten-thousand ("wan") units are not auto-scaled.
-- Observations are deterministic signals derived from reported figures—not predictions, fraud allegations, or insolvency conclusions.
+- Observations are deterministic signals derived from reported figures - not predictions, fraud allegations, or insolvency conclusions.
 
 ### Stock Comparison
 - Strictly offline: snapshots, price histories, benchmarks, forecasts, and FX rates are user-supplied and are not reconciled against live market data or filings.
@@ -338,7 +338,7 @@ The public test suite uses synthetic data exclusively. The optional local integr
 - Offline orchestration only; inherits all assumptions and limitations of the underlying Skills.
 - Single-company analysis is restricted to financial statement categories. Valuation and historical performance require two or more companies because Stock Comparison requires at least two.
 - Each `financial_calculation` plan executes one registered Financial Calculator calculation.
-- Findings are deterministic, evidence-backed statements and factual relative observations—not forecasts, ratings, or investment advice. Hypotheses must be explicitly labeled.
+- Findings are deterministic, evidence-backed statements and factual relative observations - not forecasts, ratings, or investment advice. Hypotheses must be explicitly labeled.
 - Markdown verification validates structured evidence, references, values, coverage, and statuses; it does not audit unrestricted natural language generated by an external assistant.
 
 ---
@@ -347,59 +347,59 @@ The public test suite uses synthetic data exclusively. The optional local integr
 
 ```text
 .
-├── README.md
-├── LICENSE                              # MIT License for original project code
-├── DATA_LICENSE.md                      # Third-party data and output boundaries
-├── CONTRIBUTING.md
-├── PUBLICATION_MANIFEST.md              # Release inclusion/exclusion notes
-├── requirements.txt                     # pypdf (runtime) and pytest (test)
-├── pytest.ini                           # Test paths and Skill pythonpath entries
-├── docs/
-│   └── architecture_overview.md         # Skill dependencies, flows, and extension points
-├── skills/
-│   ├── financial-calculator/
-│   │   ├── SKILL.md
-│   │   ├── references/                  # Conventions, formulas, ratio definitions
-│   │   └── scripts/
-│   │       ├── calculate.py             # JSON-in / JSON-out CLI
-│   │       └── financial_calculator/
-│   ├── financial-statement-analyzer/
-│   │   ├── SKILL.md
-│   │   ├── agents/ui_metadata.yaml
-│   │   ├── assets/report_template.md
-│   │   ├── references/                  # Schema, accounting, mappings, methods, output
-│   │   └── scripts/
-│   │       ├── analyze.py               # CLI: JSON or Markdown output
-│   │       └── financial_statement_analyzer/
-│   ├── stock-comparison/
-│   │   ├── SKILL.md
-│   │   ├── agents/ui_metadata.yaml
-│   │   ├── assets/comparison_report_template.md
-│   │   ├── references/                  # Data schema, valuation, methods, data usage
-│   │   └── scripts/
-│   │       ├── compare.py               # CLI: JSON or Markdown report
-│   │       └── stock_comparison/
-│   └── financial-research-assistant/
-│       ├── SKILL.md
-│       ├── agents/ui_metadata.yaml
-│       ├── assets/research_report_template.md
-│       ├── references/                  # Task types, schema, orchestration, evidence, reporting
-│       └── scripts/
-│           ├── research.py              # CLI: JSON or Markdown research result
-│           └── financial_research_assistant/
-├── tests/
-│   ├── test_*.py                        # Financial Calculator tests
-│   ├── fsa/                             # Financial Statement Analyzer synthetic tests
-│   ├── sc/                              # Stock Comparison synthetic tests
-│   ├── fra/                             # Financial Research Assistant synthetic tests
-│   ├── integration/                     # Optional local real-report tests (skipped by default)
-│   ├── fixtures/                        # Local real PDFs (git-ignored; README tracked)
-│   └── golden/                          # Local real-company golden files (git-ignored)
-└── examples/
-    ├── demo.py                          # Python API demo
-    ├── natural_language_requests.md     # Request -> calculation mapping
-    ├── stock-comparison/                # Synthetic company datasets and comparison config
-    └── financial-research-assistant/    # Synthetic datasets and five research plans
+|-- README.md
+|-- README-ch-CN.md
+|-- LICENSE                              # MIT License for original project code
+|-- DATA_LICENSE.md                      # Third-party data and output boundaries
+|-- PUBLICATION_MANIFEST.md              # Release inclusion/exclusion notes
+|-- requirements.txt                     # pypdf (runtime) and pytest (test)
+|-- pytest.ini                           # Test paths and Skill pythonpath entries
+|-- docs/
+|   `-- architecture_overview.md         # Skill dependencies, flows, and extension points
+|-- skills/
+|   |-- financial-calculator/
+|   |   |-- SKILL.md
+|   |   |-- references/                  # Conventions, formulas, ratio definitions
+|   |   `-- scripts/
+|   |       |-- calculate.py             # JSON-in / JSON-out CLI
+|   |       `-- financial_calculator/
+|   |-- financial-statement-analyzer/
+|   |   |-- SKILL.md
+|   |   |-- agents/ui_metadata.yaml
+|   |   |-- assets/report_template.md
+|   |   |-- references/                  # Schema, accounting, mappings, methods, output
+|   |   `-- scripts/
+|   |       |-- analyze.py               # CLI: JSON or Markdown output
+|   |       `-- financial_statement_analyzer/
+|   |-- stock-comparison/
+|   |   |-- SKILL.md
+|   |   |-- agents/ui_metadata.yaml
+|   |   |-- assets/comparison_report_template.md
+|   |   |-- references/                  # Data schema, valuation, methods, data usage
+|   |   `-- scripts/
+|   |       |-- compare.py               # CLI: JSON or Markdown report
+|   |       `-- stock_comparison/
+|   `-- financial-research-assistant/
+|       |-- SKILL.md
+|       |-- agents/ui_metadata.yaml
+|       |-- assets/research_report_template.md
+|       |-- references/                  # Task types, schema, orchestration, evidence, reporting
+|       `-- scripts/
+|           |-- research.py              # CLI: JSON or Markdown research result
+|           `-- financial_research_assistant/
+|-- tests/
+|   |-- test_*.py                        # Financial Calculator tests
+|   |-- fsa/                             # Financial Statement Analyzer synthetic tests
+|   |-- sc/                              # Stock Comparison synthetic tests
+|   |-- fra/                             # Financial Research Assistant synthetic tests
+|   |-- integration/                     # Optional local real-report tests (skipped by default)
+|   |-- fixtures/                        # Local real PDFs (git-ignored; README tracked)
+|   `-- golden/                          # Local real-company golden files (git-ignored)
+`-- examples/
+    |-- demo.py                          # Python API demo
+    |-- natural_language_requests.md     # Request -> calculation mapping
+    |-- stock-comparison/                # Synthetic company datasets and comparison config
+    `-- financial-research-assistant/    # Synthetic datasets and five research plans
 ```
 
 ---
@@ -417,23 +417,15 @@ A subsequent financial-correctness audit hardened Stock Comparison's valuation p
 
 ---
 
-## 13. Contributing
+## 13. License
 
-Contributions are welcome. Please review [`CONTRIBUTING.md`](CONTRIBUTING.md) for development setup, coding and documentation conventions, financial correctness requirements, and guidelines for adding new calculations or data sources.
-
-**Submission Restrictions:** Do not submit API credentials, private data, unlicensed market datasets, copyrighted financial reports without permission, or real-company golden datasets. Regression tests are expected for any changes to calculations, parsers, normalization rules, or validation behavior.
-
----
-
-## 14. License
-
-Original project code, documentation, tests, and synthetic examples are licensed under the [MIT License](LICENSE) (Copyright © 2026 Xiangtong Yuan).
+Original project code, documentation, tests, and synthetic examples are licensed under the [MIT License](LICENSE) (Copyright (c) 2026 Xiangtong Yuan).
 
 The MIT License does not cover third-party annual reports, filings, market datasets, exchange rates, benchmarks, images, or other third-party content. See [`DATA_LICENSE.md`](DATA_LICENSE.md) for software scope, third-party data boundaries, user responsibilities, and research output considerations. `pypdf` is installed separately under its own license.
 
 ---
 
-## 15. Disclaimer
+## 14. Disclaimer
 
 This project is intended solely for educational and research purposes. It does not provide personalized investment, financial, legal, or tax advice, nor does it generate buy, sell, or hold recommendations.
 

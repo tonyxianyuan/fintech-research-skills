@@ -208,9 +208,6 @@ partial, `2` needs_input, and `1` failed or invalid configuration.
   handlers in `registry.py`; keep plan validation rules closed and
   deterministic.
 
-See `CONTRIBUTING.md` for testing, documentation and data-licensing rules that
-apply to any change.
-
 ## 7. Related documentation
 
 - `README.md` - project overview, quick start, data requirements, limitations
@@ -219,4 +216,3 @@ apply to any change.
 - `skills/stock-comparison/SKILL.md` and `references/`
 - `skills/financial-research-assistant/SKILL.md` and `references/`
 - `DATA_LICENSE.md` - software license scope and third-party data boundaries
-- `CONTRIBUTING.md` - development workflow and contribution rules
