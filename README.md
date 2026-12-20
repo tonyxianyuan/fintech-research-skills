@@ -1,6 +1,6 @@
 <div align="center">
 
-**English** | [Simplified Chinese](README-ch-CN.md)
+**English** | [&#31616;&#20307;&#20013;&#25991;](README-ch-CN.md)
 
 </div>
 
@@ -54,20 +54,9 @@ The repository is structured as four standard Python packages under `skills/<ski
 | **Skill Documentation (`SKILL.md`, `references/`)** | Defines invocation criteria, input/output contracts, conventions, and known limitations for each Skill. |
 | **Python Skill Packages** | Performs validation, computation, parsing, normalization, analysis, evidence tracking, and report rendering. |
 
-```mermaid
-flowchart TD
-    FRA["Financial Research Assistant"]
-    SC["Stock Comparison"]
-    FSA["Financial Statement Analyzer"]
-    CALC["Financial Calculator"]
+![FinTech Research Skills collaboration architecture: Financial Research Assistant orchestrates the Financial Calculator, Financial Statement Analyzer and Stock Comparison](docs/assets/architecture.svg)
 
-    FRA -->|"CalculatorAdapter"| CALC
-    FRA -->|"ComparisonAdapter"| SC
-    FRA -->|"StatementAdapter -> FinancialAdapter"| SC
-    SC -->|"FinancialAdapter"| FSA
-    SC -->|"CalculatorAdapter"| CALC
-    FSA -->|"analysis/calculator_adapter.py"| CALC
-```
+*Skill collaboration overview. An editable Mermaid version of the dependency graph is available in [`docs/architecture_overview.md`](docs/architecture_overview.md#3-dependency-graph).*
 
 ### Dependency Hierarchy
 
@@ -355,7 +344,9 @@ The public test suite uses synthetic data exclusively. The optional local integr
 |-- requirements.txt                     # pypdf (runtime) and pytest (test)
 |-- pytest.ini                           # Test paths and Skill pythonpath entries
 |-- docs/
-|   `-- architecture_overview.md         # Skill dependencies, flows, and extension points
+|   |-- architecture_overview.md         # Skill dependencies, flows, and extension points
+|   `-- assets/
+|       `-- architecture.svg             # Skill collaboration architecture diagram
 |-- skills/
 |   |-- financial-calculator/
 |   |   |-- SKILL.md

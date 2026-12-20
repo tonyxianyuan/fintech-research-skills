@@ -88,3 +88,6 @@ coverage.xml
 *.egg-info/
 build/
 dist/
+
+# AI canvas / assistant-role working artifacts - local context, never publish
+用户设定 AI 助手角色为 You are a.miora

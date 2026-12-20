@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="840" viewBox="0 0 1200 840" role="img" aria-label="FinTech Research Skills collaboration architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3E4C59"/>
+    </marker>
+    <style>
+      .title { font: 700 22px "Segoe UI", Arial, sans-serif; fill: #1F2933; }
+      .subtitle { font: 400 12.5px "Segoe UI", Arial, sans-serif; fill: #52606D; }
+      .layer-label { font: 700 10.5px "Segoe UI", Arial, sans-serif; fill: #52606D; letter-spacing: 1.2px; }
+      .pkg { font: 700 14px Consolas, "Courier New", monospace; fill: #1F2933; }
+      .skill { font: 700 13.5px "Segoe UI", Arial, sans-serif; fill: #1F2933; }
+      .body { font: 400 11px "Segoe UI", Arial, sans-serif; fill: #334E68; }
+      .small { font: 400 10.3px "Segoe UI", Arial, sans-serif; fill: #486581; }
+      .arrow-label { font: 600 10.5px "Segoe UI", Arial, sans-serif; fill: #243B53; }
+      .note { font: 400 10.3px "Segoe UI", Arial, sans-serif; fill: #52606D; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="840" fill="#FFFFFF"/>
+
+  <text x="40" y="38" class="title">FinTech Research Skills - Skill Collaboration Architecture</text>
+  <text x="40" y="60" class="subtitle">Four reusable Skills: deterministic Python performs the analysis; the host LLM interprets requests and explains validated results.</text>
+
+  <!-- Host layer -->
+  <rect x="40" y="78" width="1120" height="86" rx="10" fill="#F4F6F8" stroke="#9AA5B1" stroke-width="1.2"/>
+  <text x="58" y="93" class="layer-label">HOST LAYER</text>
+  <rect x="58" y="98" width="150" height="42" rx="8" fill="#FFFFFF" stroke="#9AA5B1" stroke-width="1.2"/>
+  <text x="133" y="116" class="skill" text-anchor="middle" style="font-size:11.5px;">User request</text>
+  <text x="133" y="132" class="small" text-anchor="middle">natural language</text>
+  <line x1="208" y1="119" x2="376" y2="119" stroke="#3E4C59" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <rect x="380" y="96" width="440" height="46" rx="8" fill="#E9EEFC" stroke="#4C5FD5" stroke-width="1.5"/>
+  <text x="600" y="114" class="skill" text-anchor="middle">Host LLM / Assistant</text>
+  <text x="600" y="131" class="small" text-anchor="middle">interprets request | selects Skills | explains validated results</text>
+  <text x="840" y="114" class="note">Calls any Skill directly via its CLI or</text>
+  <text x="840" y="130" class="note">public Python API, or runs a research plan.</text>
+
+  <!-- Host -> Financial Research Assistant -->
+  <line x1="600" y1="160" x2="600" y2="201" stroke="#3E4C59" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="610" y="186" class="arrow-label">research plan or direct Skill call</text>
+
+  <!-- Financial Research Assistant -->
+  <rect x="300" y="205" width="600" height="118" rx="10" fill="#EEF1FF" stroke="#4C5FD5" stroke-width="2"/>
+  <text x="322" y="229" class="pkg">financial-research-assistant</text>
+  <text x="322" y="251" class="skill" style="font-size:14px;">Financial Research Assistant</text>
+  <text x="322" y="273" class="body">Orchestrates the other three Skills for end-to-end research tasks</text>
+  <text x="322" y="291" class="body">Tracks evidence for each finding and verifies results before reporting</text>
+  <text x="322" y="309" class="small">Produces evidence-linked research reports</text>
+
+  <!-- Financial Statement Analyzer -->
+  <rect x="40" y="390" width="360" height="112" rx="10" fill="#EAF7F0" stroke="#1F8A5B" stroke-width="1.8"/>
+  <text x="60" y="414" class="pkg">financial-statement-analyzer</text>
+  <text x="60" y="434" class="skill">Financial Statement Analyzer</text>
+  <text x="60" y="453" class="body">Extracts, normalizes, validates and analyzes</text>
+  <text x="60" y="469" class="body">financial statements and annual reports</text>
+  <text x="60" y="488" class="small">Outputs: structured JSON and 10-section Markdown report</text>
+
+  <!-- Stock Comparison -->
+  <rect x="640" y="390" width="520" height="112" rx="10" fill="#E8F3FC" stroke="#1F6FB2" stroke-width="1.8"/>
+  <text x="660" y="414" class="pkg">stock-comparison</text>
+  <text x="660" y="434" class="skill">Stock Comparison</text>
+  <text x="660" y="453" class="body">Compares two or more US / HK listed companies</text>
+  <text x="660" y="469" class="body">Fundamentals | Valuation | Historical performance | Risk</text>
+  <text x="660" y="488" class="small">Outputs: structured JSON and 12-section Markdown report</text>
+
+  <!-- Financial Calculator -->
+  <rect x="340" y="600" width="520" height="110" rx="10" fill="#FFF5E3" stroke="#B7791F" stroke-width="1.8"/>
+  <text x="360" y="624" class="pkg">financial-calculator</text>
+  <text x="360" y="644" class="skill">Financial Calculator</text>
+  <text x="360" y="663" class="body">56 deterministic calculations from explicit inputs</text>
+  <text x="360" y="679" class="small">Time value of money | corporate finance | valuation | bonds | ratios | risk</text>
+  <text x="360" y="697" class="small">Auditable result: inputs, formula, units and assumptions</text>
+
+  <!-- Collaboration arrows -->
+  <!-- FRA -> FSA -->
+  <path d="M 420 323 L 420 356 L 220 356 L 220 386" fill="none" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="232" y="347" class="arrow-label">single-company analysis</text>
+
+  <!-- FRA -> SC -->
+  <line x1="820" y1="323" x2="820" y2="386" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="830" y="360" class="arrow-label">comparison, valuation, performance and risk</text>
+
+  <!-- FRA -> CALC (left route) -->
+  <path d="M 300 264 L 22 264 L 22 655 L 336 655" fill="none" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="12" y="460" class="arrow-label" text-anchor="middle" transform="rotate(-90 12 460)">single financial calculations</text>
+
+  <!-- SC -> FSA -->
+  <line x1="640" y1="446" x2="404" y2="446" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="520" y="437" class="arrow-label" text-anchor="middle">statements, ratios and trends</text>
+
+  <!-- FSA -> CALC -->
+  <path d="M 220 502 L 220 560 L 480 560 L 480 596" fill="none" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="232" y="552" class="arrow-label">registered ratios</text>
+
+  <!-- SC -> CALC -->
+  <path d="M 900 502 L 900 560 L 760 560 L 760 596" fill="none" stroke="#3E4C59" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="892" y="552" class="arrow-label" text-anchor="end">registered ratios and risk metrics</text>
+
+  <!-- Data / operation band -->
+  <rect x="40" y="730" width="1120" height="82" rx="10" fill="#FAFAF7" stroke="#CBD2D9" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="58" y="752" class="layer-label">LOCAL DATA AND OPERATION</text>
+  <text x="58" y="772" class="note">Users supply financial reports, market snapshots, historical prices, benchmarks, FX rates and research plans locally.</text>
+  <text x="58" y="791" class="note">All Skills run offline and deterministically. Arrows show reuse through public Python APIs and adapters; formulas and parsers are never duplicated.</text>
+</svg>

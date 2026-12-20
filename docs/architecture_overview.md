@@ -62,6 +62,9 @@ flowchart TD
     FRA --> STDLIB
 ```
 
+A rendered version of the Skill collaboration diagram is available at
+`docs/assets/architecture.svg` and is embedded in `README.md`.
+
 There is no native Skill-to-Skill invocation protocol in this repository.
 All reuse is direct Python reuse of public APIs through thin adapters:
 

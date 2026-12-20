@@ -54,20 +54,9 @@
 | **Skill 文档（`SKILL.md`、`references/`）** | 定义各 Skill 的调用条件、输入/输出契约、数据规范及已知局限性。 |
 | **Python Skill 包** | 执行输入校验、数值计算、文档解析、数据标准化、财务分析、证据追踪与报告渲染。 |
 
-```mermaid
-flowchart TD
-    FRA["Financial Research Assistant<br/>(金融研究助手)"]
-    SC["Stock Comparison<br/>(股票对比分析)"]
-    FSA["Financial Statement Analyzer<br/>(财务报表分析器)"]
-    CALC["Financial Calculator<br/>(金融计算器)"]
+![FinTech Research Skills 协作架构图：Financial Research Assistant 编排 Financial Calculator、Financial Statement Analyzer 与 Stock Comparison](docs/assets/architecture.svg)
 
-    FRA -->|"CalculatorAdapter"| CALC
-    FRA -->|"ComparisonAdapter"| SC
-    FRA -->|"StatementAdapter -> FinancialAdapter"| SC
-    SC -->|"FinancialAdapter"| FSA
-    SC -->|"CalculatorAdapter"| CALC
-    FSA -->|"analysis/calculator_adapter.py"| CALC
-```
+*Skill 协作关系总览。可编辑的 Mermaid 依赖图见 [`docs/architecture_overview.md`](docs/architecture_overview.md#3-dependency-graph)。*
 
 ### 依赖层级
 
@@ -355,7 +344,9 @@ python -m pytest
 ├── requirements.txt                     # pypdf（运行时）与 pytest（测试）
 ├── pytest.ini                           # 测试路径与 Skill pythonpath 配置
 ├── docs/
-│   └── architecture_overview.md         # Skill 依赖关系、流程与扩展点
+│   ├── architecture_overview.md         # Skill 依赖关系、流程与扩展点
+│   └── assets/
+│       └── architecture.svg             # Skill 协作关系架构图
 ├── skills/
 │   ├── financial-calculator/
 │   │   ├── SKILL.md
