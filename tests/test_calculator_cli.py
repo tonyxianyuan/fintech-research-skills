@@ -150,11 +150,11 @@ def test_error_types_propagate_through_calculator():
 
 def test_list_calculations_and_categories():
     names = list_calculations()
-    assert len(names) == len(CALCULATIONS) == 49
-    assert len(list_calculations("time_value_of_money")) == 11
+    assert len(names) == len(CALCULATIONS) == 56
+    assert len(list_calculations("time_value_of_money")) == 12
     assert len(list_calculations("corporate_finance")) == 4
     assert len(list_calculations("investment_valuation")) == 4
-    assert len(list_calculations("bond_valuation")) == 6
+    assert len(list_calculations("bond_valuation")) == 12
     assert len(list_calculations("financial_ratios")) == 19
     assert len(list_calculations("portfolio_and_risk")) == 5
     assert sum(len(list_calculations(c)) for c in CATEGORIES) == len(names)
@@ -218,7 +218,7 @@ def test_cli_list():
     assert proc.returncode == 0
     payload = json.loads(proc.stdout)
     assert payload["ok"] is True
-    assert payload["count"] == 49
+    assert payload["count"] == 56
     assert "npv" in payload["calculations"]
 
 
@@ -226,7 +226,7 @@ def test_cli_list_json_metadata():
     proc = run_cli("--list", "--json", "--category", "bond_valuation")
     assert proc.returncode == 0
     payload = json.loads(proc.stdout)
-    assert len(payload["calculations"]) == 6
+    assert len(payload["calculations"]) == 12
     assert all(item["category"] == "bond_valuation" for item in payload["calculations"])
 
 

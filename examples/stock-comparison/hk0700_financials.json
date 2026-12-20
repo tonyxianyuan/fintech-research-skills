@@ -1,0 +1,232 @@
+{
+  "company": {
+    "name": "Beta Demo Holdings Limited",
+    "accounting_standard": "HKFRS",
+    "reporting_currency": "HKD"
+  },
+  "periods": [
+    {
+      "id": "FY2025",
+      "fiscal_year": 2025,
+      "period_type": "annual",
+      "end_date": "2025-12-31",
+      "is_calendar_year": true
+    },
+    {
+      "id": "FY2024",
+      "fiscal_year": 2024,
+      "period_type": "annual",
+      "end_date": "2024-12-31",
+      "is_calendar_year": true
+    }
+  ],
+  "statements": {
+    "income_statement": {
+      "periods": [
+        "FY2025",
+        "FY2024"
+      ],
+      "currency": "HKD",
+      "fields": {
+        "revenue": {
+          "values": {
+            "FY2025": 2000.0,
+            "FY2024": 1700.0
+          }
+        },
+        "cost_of_revenue": {
+          "values": {
+            "FY2025": 1100.0,
+            "FY2024": 1000.0
+          }
+        },
+        "gross_profit": {
+          "values": {
+            "FY2025": 900.0,
+            "FY2024": 700.0
+          }
+        },
+        "operating_income": {
+          "values": {
+            "FY2025": 400.0,
+            "FY2024": 300.0
+          }
+        },
+        "interest_expense": {
+          "values": {
+            "FY2025": 25.0,
+            "FY2024": 22.0
+          }
+        },
+        "income_before_tax": {
+          "values": {
+            "FY2025": 380.0,
+            "FY2024": 280.0
+          }
+        },
+        "income_tax_expense": {
+          "values": {
+            "FY2025": 60.0,
+            "FY2024": 45.0
+          }
+        },
+        "net_income": {
+          "values": {
+            "FY2025": 320.0,
+            "FY2024": 235.0
+          }
+        },
+        "basic_eps": {
+          "values": {
+            "FY2025": 3.2,
+            "FY2024": 2.35
+          }
+        }
+      }
+    },
+    "balance_sheet": {
+      "periods": [
+        "FY2025",
+        "FY2024"
+      ],
+      "currency": "HKD",
+      "fields": {
+        "cash_and_cash_equivalents": {
+          "values": {
+            "FY2025": 600.0,
+            "FY2024": 460.0
+          }
+        },
+        "accounts_receivable": {
+          "values": {
+            "FY2025": 300.0,
+            "FY2024": 260.0
+          }
+        },
+        "inventory": {
+          "values": {
+            "FY2025": 200.0,
+            "FY2024": 180.0
+          }
+        },
+        "current_assets": {
+          "values": {
+            "FY2025": 1100.0,
+            "FY2024": 900.0
+          }
+        },
+        "total_assets": {
+          "values": {
+            "FY2025": 2000.0,
+            "FY2024": 1700.0
+          }
+        },
+        "accounts_payable": {
+          "values": {
+            "FY2025": 240.0,
+            "FY2024": 200.0
+          }
+        },
+        "short_term_debt": {
+          "values": {
+            "FY2025": 100.0,
+            "FY2024": 80.0
+          }
+        },
+        "long_term_debt": {
+          "values": {
+            "FY2025": 600.0,
+            "FY2024": 550.0
+          }
+        },
+        "total_debt": {
+          "values": {
+            "FY2025": 700.0,
+            "FY2024": 630.0
+          }
+        },
+        "current_liabilities": {
+          "values": {
+            "FY2025": 340.0,
+            "FY2024": 280.0
+          }
+        },
+        "total_liabilities": {
+          "values": {
+            "FY2025": 940.0,
+            "FY2024": 820.0
+          }
+        },
+        "equity_attributable_to_owners": {
+          "values": {
+            "FY2025": 1060.0,
+            "FY2024": 880.0
+          }
+        },
+        "total_equity": {
+          "values": {
+            "FY2025": 1060.0,
+            "FY2024": 880.0
+          }
+        }
+      }
+    },
+    "cash_flow": {
+      "periods": [
+        "FY2025",
+        "FY2024"
+      ],
+      "currency": "HKD",
+      "fields": {
+        "operating_cash_flow": {
+          "values": {
+            "FY2025": 360.0,
+            "FY2024": 300.0
+          }
+        },
+        "investing_cash_flow": {
+          "values": {
+            "FY2025": -140.0,
+            "FY2024": -120.0
+          }
+        },
+        "financing_cash_flow": {
+          "values": {
+            "FY2025": -80.0,
+            "FY2024": -60.0
+          }
+        },
+        "capital_expenditure": {
+          "values": {
+            "FY2025": 100.0,
+            "FY2024": 90.0
+          }
+        },
+        "depreciation_and_amortization": {
+          "values": {
+            "FY2025": 80.0,
+            "FY2024": 70.0
+          }
+        },
+        "net_change_in_cash": {
+          "values": {
+            "FY2025": 140.0,
+            "FY2024": 120.0
+          }
+        },
+        "cash_beginning_of_period": {
+          "values": {
+            "FY2025": 460.0,
+            "FY2024": 340.0
+          }
+        },
+        "cash_end_of_period": {
+          "values": {
+            "FY2025": 600.0,
+            "FY2024": 460.0
+          }
+        }
+      }
+    }
+  }
+}

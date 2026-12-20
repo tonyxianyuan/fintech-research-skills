@@ -1,0 +1,8 @@
+name: Financial Statement Analyzer
+description: Extract, normalize, validate and analyze US and Hong Kong financial statements from PDF, Excel, CSV or JSON into structured JSON or a Markdown report.
+icon: report
+tags:
+  - finance
+  - financial-statements
+  - analysis
+  - python

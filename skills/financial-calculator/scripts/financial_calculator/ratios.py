@@ -394,6 +394,7 @@ _A_BATCH = [
     "Only ratios whose required inputs are present and valid are computed; the rest are listed under skipped with a reason.",
     "Missing inputs are never inferred, defaulted or invented; the only derived value is pe_ratio reused for peg_ratio when price_per_share and earnings_per_share were supplied.",
     "All ratios are decimal fractions (0.40 = 40%); inputs must be in one consistent currency.",
+    "earnings_growth_rate inside inputs is a decimal; when rate_unit='percent' is requested it is the only nested key divided by 100 (declared in the registry as a rate key).",
 ]
 
 
@@ -583,9 +584,10 @@ SPECS = {
             "inputs": {
                 "type": "object",
                 "kind": "object",
+                "rate_keys": ["earnings_growth_rate"],
                 "required": True,
                 "unit": "mapping of input name to number",
-                "description": "Mapping containing any of the following keys: " + ", ".join(_ALL_RATIO_INPUTS) + ".",
+                "description": "Mapping containing any of the following keys: " + ", ".join(_ALL_RATIO_INPUTS) + ". Only earnings_growth_rate is treated as a rate for rate_unit='percent' conversion.",
                 "allowed_keys": _ALL_RATIO_INPUTS,
             }
         },

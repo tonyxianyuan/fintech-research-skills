@@ -66,6 +66,7 @@ The only derived input: if `pe_ratio` is not supplied but `price_per_share` and
 Unknown input names are rejected. Other missing inputs are never inferred or
 defaulted.
 
-`earnings_growth_rate` inside `inputs` is always a decimal (10% = `0.10`), even
-when the request uses `rate_unit: "percent"`, because the batch object mixes
-rates, amounts and multiples and is not converted automatically.
+`earnings_growth_rate` inside `inputs` is a decimal (10% = `0.10`) in the
+default decimal mode. The registry declares it as the batch object's only rate
+key, so when `rate_unit="percent"` is requested it is divided by 100 along
+with every other rate parameter; amounts, multiples and weights are untouched.

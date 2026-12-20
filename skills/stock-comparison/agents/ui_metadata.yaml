@@ -1,0 +1,9 @@
+name: Stock Comparison
+description: Compare two or more US and Hong Kong listed companies offline using local financial statements, market snapshots, historical prices and manual FX rates, producing structured JSON and Markdown reports.
+icon: compare
+tags:
+  - finance
+  - stock-comparison
+  - valuation
+  - risk
+  - python

@@ -15,9 +15,9 @@ exactly on a coupon date:
   clean price equals the dirty price.
 
 Date-based settlement, accrued interest between coupon dates, day-count
-conventions and fractional coupon periods are intentionally NOT
-implemented here; they are a separate extension that must define those
-conventions explicitly before being added.
+conventions and fractional coupon periods are implemented separately in
+``bond_dated.py`` (functions ``accrued_interest``, ``bond_price_on_date``,
+``bond_ytm_on_date`` and the ``*_on_date`` duration/convexity functions).
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ _A_PRICE = [
     "Standard fixed-coupon bond priced exactly on a coupon date with an integer number of remaining coupon periods.",
     "coupon_rate and ytm are nominal annual decimals; the periodic coupon is F * coupon_rate / m and the periodic yield is ytm / m.",
     "Because pricing is on a coupon date, accrued interest is zero and clean price = dirty price = price.",
-    "Date-based settlement, day-count conventions and fractional coupon periods are not modelled (separate extension).",
+    "For settlement between coupon dates, accrued interest, clean/dirty pricing and day-count conventions use the settlement-date functions in bond_dated.py (bond_price_on_date, accrued_interest, etc.).",
     "No taxes, credit risk, embedded options, sinking funds or default are modelled; cash flows are assumed certain.",
 ]
 
@@ -49,7 +49,7 @@ _A_YTM = [
     "For positive cash flows the price is strictly decreasing in the periodic yield, so the root is unique and is found by bracketing plus bisection.",
     "ytm is the nominal annual yield y * m; ytm_annual_effective = (1 + y)^m - 1 is also reported.",
     "Coupon payments are assumed to be reinvested at the yield to maturity.",
-    "Date-based settlement and accrued interest are not modelled (separate extension).",
+    "For a price quoted at settlement between coupon dates, use bond_ytm_on_date, which nets accrued interest from the clean price before solving.",
 ]
 
 _F_CURRENT_YIELD = "Current yield = (F * coupon_rate) / price"

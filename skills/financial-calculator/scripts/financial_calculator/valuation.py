@@ -12,6 +12,7 @@ from __future__ import annotations
 from .core import (
     InputValidationError,
     UndefinedCalculationError,
+    as_bool,
     as_choice,
     as_number,
     as_vector,
@@ -40,21 +41,29 @@ _A_TV = [
     "Rates are effective annual decimals.",
 ]
 
-_F_DCF = "EV = sum_{t=1}^{n} FCF_t / (1 + r)^t + TV_n / (1 + r)^n; Equity = EV - net_debt"
+_F_DCF = (
+    "EV = sum_{t=1}^{n} FCF_t / (1 + r)^t + TV_n / (1 + r)^n; "
+    "with mid_year_convention=True use exponents t - 0.5 and n - 0.5; Equity = EV - net_debt"
+)
 _A_DCF = [
-    "free_cash_flows are unlevered annual cash flows for t = 1..n, occurring at each year end.",
-    "discount_rate is an effective annual decimal rate (typically WACC); no mid-year convention is applied.",
+    "free_cash_flows are unlevered annual cash flows for t = 1..n, occurring at each year end unless mid_year_convention=True.",
+    "discount_rate is an effective annual decimal rate (typically WACC); no mid-year convention is applied unless requested.",
+    "mid_year_convention=True shifts every cash flow, including the terminal value, half a period earlier: explicit flows are discounted at t - 0.5 and the terminal value at n - 0.5.",
     "Exactly one terminal method is used: Gordon growth (terminal_growth_rate) or exit multiple (exit_multiple with terminal_metric).",
     "Gordon growth requires discount_rate > terminal_growth_rate; growth is applied to the final forecast cash flow.",
     "enterprise_value = PV(explicit cash flows) + PV(terminal value); equity_value = enterprise_value - net_debt (net_debt may be negative for net cash).",
     "value_per_share is reported only when shares_outstanding is supplied; no control premium, synergies or dilution adjustments are made.",
 ]
 
-_F_DDM = "P0 = sum_{t=1}^{n} D_t / (1 + r)^t + [D_n * (1 + g) / (r - g)] / (1 + r)^n"
+_F_DDM = (
+    "P0 = sum_{t=1}^{n} D_t / (1 + r)^t + [D_n * (1 + g) / (r - g)] / (1 + r)^n; "
+    "with mid_year_convention=True use exponents t - 0.5 and n - 0.5"
+)
 _A_DDM = [
     "dividends are expected annual dividends per share for t = 1..n; the terminal value uses Gordon growth from year n onward.",
     "required_return and terminal_growth_rate are effective annual decimals; required_return must exceed terminal_growth_rate.",
     "This is a multi-stage dividend discount model with a single constant-growth terminal stage.",
+    "mid_year_convention=True shifts every dividend and the terminal value half a period earlier (exponents t - 0.5 and n - 0.5).",
 ]
 
 
@@ -153,10 +162,12 @@ def dcf(
     terminal_metric=None,
     net_debt=0.0,
     shares_outstanding=None,
+    mid_year_convention=False,
 ):
     """Discounted cash flow valuation (enterprise and equity value)."""
     flows = as_vector("free_cash_flows", free_cash_flows, min_length=1)
     r = require_rate("discount_rate", discount_rate)
+    mid_year = as_bool("mid_year_convention", mid_year_convention)
     has_gordon = terminal_growth_rate is not None
     has_exit = exit_multiple is not None or terminal_metric is not None
     if has_gordon and has_exit:
@@ -169,9 +180,10 @@ def dcf(
         )
 
     n = len(flows)
+    shift = 0.5 if mid_year else 0.0
     pv_explicit = 0.0
     for t, flow in enumerate(flows, start=1):
-        pv_explicit += flow / safe_pow(1.0 + r, t, context="DCF discounting")
+        pv_explicit += flow / safe_pow(1.0 + r, t - shift, context="DCF discounting")
 
     inputs = {
         "free_cash_flows": flows,
@@ -181,6 +193,7 @@ def dcf(
         "terminal_metric": None,
         "net_debt": as_number("net_debt", net_debt),
         "shares_outstanding": None,
+        "mid_year_convention": mid_year,
     }
     if has_gordon:
         g = require_rate("terminal_growth_rate", terminal_growth_rate)
@@ -205,7 +218,7 @@ def dcf(
         inputs["terminal_metric"] = metric_value
         method = "exit_multiple"
 
-    discount_terminal = safe_pow(1.0 + r, n, context="DCF terminal value discounting")
+    discount_terminal = safe_pow(1.0 + r, n - shift, context="DCF terminal value discounting")
     pv_tv = tv / discount_terminal
     enterprise_value = pv_explicit + pv_tv
     net_debt_value = inputs["net_debt"]
@@ -227,34 +240,51 @@ def dcf(
         "equity_value": "currency",
         "terminal_method": "label",
     }
+    assumptions = list(_A_DCF)
+    if mid_year:
+        assumptions.append(
+            "Mid-year convention is active: explicit cash flows are discounted at exponents t - 0.5 and the terminal value at n - 0.5."
+        )
     if shares_outstanding is not None:
         shares = require_positive("shares_outstanding", shares_outstanding)
         inputs["shares_outstanding"] = shares
         result["value_per_share"] = clean_float(equity_value / shares)
         units["value_per_share"] = "currency per share"
 
-    return make_result("dcf", inputs, result, units, _F_DCF, _A_DCF)
+    return make_result("dcf", inputs, result, units, _F_DCF, assumptions)
 
 
-def ddm(dividends, required_return, terminal_growth_rate):
+def ddm(dividends, required_return, terminal_growth_rate, mid_year_convention=False):
     """Multi-stage dividend discount model with a Gordon terminal stage."""
     flows = as_vector("dividends", dividends, min_length=1, nonnegative=True)
     r = require_rate("required_return", required_return)
     g = require_rate("terminal_growth_rate", terminal_growth_rate)
+    mid_year = as_bool("mid_year_convention", mid_year_convention)
     if r <= g:
         raise UndefinedCalculationError(
             f"DDM requires required_return > terminal_growth_rate, got {r} and {g}."
         )
     n = len(flows)
+    shift = 0.5 if mid_year else 0.0
     pv_explicit = 0.0
     for t, dividend in enumerate(flows, start=1):
-        pv_explicit += dividend / safe_pow(1.0 + r, t, context="DDM discounting")
+        pv_explicit += dividend / safe_pow(1.0 + r, t - shift, context="DDM discounting")
     tv = flows[-1] * (1.0 + g) / (r - g)
-    pv_tv = tv / safe_pow(1.0 + r, n, context="DDM terminal value discounting")
+    pv_tv = tv / safe_pow(1.0 + r, n - shift, context="DDM terminal value discounting")
     value = pv_explicit + pv_tv
+    assumptions = list(_A_DDM)
+    if mid_year:
+        assumptions.append(
+            "Mid-year convention is active: dividends are discounted at exponents t - 0.5 and the terminal value at n - 0.5."
+        )
     return make_result(
         "ddm",
-        {"dividends": flows, "required_return": r, "terminal_growth_rate": g},
+        {
+            "dividends": flows,
+            "required_return": r,
+            "terminal_growth_rate": g,
+            "mid_year_convention": mid_year,
+        },
         {
             "value_per_share": clean_float(value),
             "pv_explicit_dividends": clean_float(pv_explicit),
@@ -268,7 +298,7 @@ def ddm(dividends, required_return, terminal_growth_rate):
             "pv_terminal_value": "currency per share",
         },
         _F_DDM,
-        _A_DDM,
+        assumptions,
     )
 
 
@@ -326,6 +356,7 @@ SPECS = {
             "terminal_metric": {"type": "number", "kind": "money", "required": False, "unit": "currency", "description": "Final-year metric for the exit multiple method."},
             "net_debt": {"type": "number", "kind": "money", "required": False, "default": 0.0, "unit": "currency", "description": "Total debt minus cash; subtracted from enterprise value (negative for net cash)."},
             "shares_outstanding": {"type": "number", "kind": "shares", "required": False, "unit": "shares", "description": "Shares outstanding for per-share value (> 0)."},
+            "mid_year_convention": {"type": "boolean", "kind": "flag", "required": False, "default": False, "unit": "boolean", "description": "If true, discount explicit cash flows at t - 0.5 and the terminal value at n - 0.5 (all flows shifted half a year earlier)."},
         },
         "outputs": {
             "pv_explicit_cash_flows": {"unit": "currency", "description": "PV of explicit forecast cash flows."},
@@ -350,6 +381,7 @@ SPECS = {
             "dividends": {"type": "list[number]", "kind": "cash_flow", "required": True, "unit": "currency per share", "description": "Expected dividends per share for t = 1..n (non-negative)."},
             "required_return": {"type": "number", "kind": "rate", "required": True, "unit": "decimal (effective annual)", "description": "Required rate of return r."},
             "terminal_growth_rate": {"type": "number", "kind": "rate", "required": True, "unit": "decimal (annual)", "description": "Perpetual growth rate after year n (must be below required_return)."},
+            "mid_year_convention": {"type": "boolean", "kind": "flag", "required": False, "default": False, "unit": "boolean", "description": "If true, discount dividends at t - 0.5 and the terminal value at n - 0.5."},
         },
         "outputs": {
             "value_per_share": {"unit": "currency per share", "description": "Estimated value per share."},

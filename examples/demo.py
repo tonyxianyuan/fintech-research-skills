@@ -60,6 +60,27 @@ def main() -> None:
         ),
     )
     show(
+        "Dated bond price (settled between coupons, actual/actual)",
+        Calculator.calculate(
+            "bond_price_on_date",
+            {
+                "face_value": 1000,
+                "coupon_rate": 0.06,
+                "settlement_date": "2026-07-01",
+                "maturity_date": "2028-10-01",
+                "ytm": 0.05,
+                "coupons_per_year": 2,
+            },
+        ),
+    )
+    show(
+        "MIRR for non-conventional cash flows",
+        Calculator.calculate(
+            "mirr",
+            {"cash_flows": [-100, 230, -132], "finance_rate": 0.10, "reinvestment_rate": 0.12},
+        ),
+    )
+    show(
         "Batch ratios with partial inputs",
         Calculator.calculate(
             "financial_ratios",

@@ -145,8 +145,8 @@ def test_registry_functions_are_callable():
 
 
 def test_registry_has_expected_categories_and_sizes():
-    assert len(CALCULATIONS) == 49
-    assert len(list_specs()) == 49
+    assert len(CALCULATIONS) == 56
+    assert len(list_specs()) == 56
     assert {spec["category"] for spec in list_specs()} == set(CATEGORIES)
     for name in CALCULATIONS:
         assert isinstance(describe_calculation(name), dict)
@@ -174,7 +174,9 @@ def test_runtime_package_uses_standard_library_only():
     allowed = {
         "__future__",
         "argparse",
+        "calendar",
         "copy",
+        "datetime",
         "json",
         "math",
         "os",

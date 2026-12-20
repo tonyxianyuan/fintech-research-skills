@@ -1,0 +1,11 @@
+date,ticker,close,currency,source
+2025-01-02,BMK1,100.00,USD,synthetic example benchmark
+2025-01-03,BMK1,100.80,USD,synthetic example benchmark
+2025-01-06,BMK1,100.40,USD,synthetic example benchmark
+2025-01-07,BMK1,101.50,USD,synthetic example benchmark
+2025-01-08,BMK1,101.20,USD,synthetic example benchmark
+2025-01-09,BMK1,102.10,USD,synthetic example benchmark
+2025-01-10,BMK1,101.80,USD,synthetic example benchmark
+2025-01-13,BMK1,102.70,USD,synthetic example benchmark
+2025-01-14,BMK1,102.20,USD,synthetic example benchmark
+2025-01-15,BMK1,103.00,USD,synthetic example benchmark

@@ -11,7 +11,7 @@ from __future__ import annotations
 import copy
 from typing import Any, Mapping
 
-from . import bond, corporate, portfolio, ratios, tvm, valuation
+from . import bond, bond_dated, corporate, portfolio, ratios, tvm, valuation
 from .core import (
     RATE_UNIT_DECIMAL,
     RATE_UNIT_PERCENT,
@@ -20,7 +20,7 @@ from .core import (
     validate_rate_unit,
 )
 
-_MODULES = (tvm, corporate, valuation, bond, ratios, portfolio)
+_MODULES = (tvm, corporate, valuation, bond, bond_dated, ratios, portfolio)
 
 CATEGORIES = {
     "time_value_of_money": "Time Value of Money",
@@ -118,6 +118,18 @@ def _convert_rates(spec: dict, params: dict, unit: str) -> None:
             params[param_name] = [
                 percent_to_decimal(item, name=f"{param_name}[{index}]") for index, item in enumerate(value)
             ]
+        elif kind == "object":
+            # Object parameters declare which nested keys are rates (for
+            # example financial_ratios.inputs.earnings_growth_rate). Only
+            # those keys are converted; amounts and multiples are untouched.
+            rate_keys = meta.get("rate_keys") or ()
+            value = params[param_name]
+            if isinstance(value, Mapping) and rate_keys:
+                converted = dict(value)
+                for key in rate_keys:
+                    if converted.get(key) is not None:
+                        converted[key] = percent_to_decimal(converted[key], name=f"{param_name}.{key}")
+                params[param_name] = converted
 
 
 class Calculator:

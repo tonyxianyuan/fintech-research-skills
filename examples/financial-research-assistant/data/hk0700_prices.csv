@@ -1,0 +1,10 @@
+date,ticker,open,high,low,close,adjusted_close,volume,currency,source
+2025-01-02,0700.HK,199.80,200.30,199.60,200.00,198.00,1000000,HKD,synthetic example data
+2025-01-03,0700.HK,203.80,204.30,203.60,204.00,202.00,1000000,HKD,synthetic example data
+2025-01-06,0700.HK,205.80,206.30,205.60,206.00,204.00,1000000,HKD,synthetic example data
+2025-01-08,0700.HK,207.80,208.30,207.60,208.00,206.00,1000000,HKD,synthetic example data
+2025-01-09,0700.HK,211.80,212.30,211.60,212.00,210.00,1000000,HKD,synthetic example data
+2025-01-10,0700.HK,213.80,214.30,213.60,214.00,212.00,1000000,HKD,synthetic example data
+2025-01-13,0700.HK,210.80,211.30,210.60,211.00,209.00,1000000,HKD,synthetic example data
+2025-01-14,0700.HK,214.80,215.30,214.60,215.00,213.00,1000000,HKD,synthetic example data
+2025-01-15,0700.HK,217.80,218.30,217.60,218.00,216.00,1000000,HKD,synthetic example data

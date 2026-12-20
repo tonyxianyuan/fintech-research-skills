@@ -1,0 +1,16 @@
+{
+  "request_id": "synthetic-example-analysis-001",
+  "task_type": "company_analysis",
+  "companies": [
+    {
+      "ticker": "AAA",
+      "name": "Alpha Demo Inc.",
+      "market": "US",
+      "financial_report": "data/aaa_financials.json"
+    }
+  ],
+  "output": {
+    "format": "markdown",
+    "language": "en"
+  }
+}

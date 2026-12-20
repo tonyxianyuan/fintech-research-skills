@@ -13,6 +13,7 @@ decimals unless `rate_unit` is `"percent"`. Values are illustrative.
 | "Monthly cash flows of -1000 then 300 for four months; annual discount rate 12%." | `npv` | `{"cash_flows": [-1000, 300, 300, 300, 300], "rate": 0.12, "periods_per_year": 12}` |
 | "What is the IRR of cash flows -100, 230, -132?" | `irr` | `{"cash_flows": [-100, 230, -132]}` -> raises `ambiguous_solution` with roots 10% and 20%; do not report a single IRR |
 | "List every IRR for cash flows -1, 3, -2." | `irr_candidates` | `{"cash_flows": [-1, 3, -2]}` |
+| "Cash flows are -100, 230, -132: IRR is ambiguous, what is the MIRR if outflows are financed at 10% and inflows reinvested at 12%?" | `mirr` | `{"cash_flows": [-100, 230, -132], "finance_rate": 0.10, "reinvestment_rate": 0.12}` |
 | "Present value of $100 per year for 5 years at 8%, payments at year end?" | `annuity_pv` | `{"payment": 100, "rate": 0.08, "years": 5, "timing": "end"}` |
 | "What is the monthly payment on a $100,000 30-year mortgage at 6%?" | `annuity_payment` | `{"rate": 0.06, "years": 30, "compounding_frequency": 12, "present_value": 100000}` |
 | "How much must I deposit each year at 6% to accumulate $100,000 in 10 years?" | `annuity_payment` | `{"rate": 0.06, "years": 10, "future_value": 100000}` |
@@ -39,6 +40,7 @@ decimals unless `rate_unit` is `"percent"`. Values are illustrative.
 | "Terminal value using 8x year-5 EBITDA of 200." | `terminal_value` | `{"last_cash_flow": 200, "discount_rate": 0.10, "method": "exit_multiple", "exit_multiple": 8, "metric": 200}` |
 | "DCF with free cash flows 100, 110, 121, WACC 10%, terminal growth 3%." | `dcf` | `{"free_cash_flows": [100, 110, 121], "discount_rate": 0.10, "terminal_growth_rate": 0.03}` |
 | "Same DCF with exit multiple 8x on year-3 metric 200, net debt 200, 100 shares." | `dcf` | `{"free_cash_flows": [100, 110, 121], "discount_rate": 0.10, "exit_multiple": 8, "terminal_metric": 200, "net_debt": 200, "shares_outstanding": 100}` |
+| "Same DCF assuming cash flows arrive mid-year instead of year-end." | `dcf` | `{"free_cash_flows": [100, 110, 121], "discount_rate": 0.10, "terminal_growth_rate": 0.03, "mid_year_convention": true}` |
 | "Dividends per share 1.00 next year and 1.10 the year after, required return 10%, growth 4% thereafter." | `ddm` | `{"dividends": [1.0, 1.1], "required_return": 0.10, "terminal_growth_rate": 0.04}` |
 
 ## Bond valuation
@@ -51,7 +53,11 @@ decimals unless `rate_unit` is `"percent"`. Values are illustrative.
 | "Current yield of an 8% coupon bond priced at 900?" | `current_yield` | `{"face_value": 1000, "coupon_rate": 0.08, "price": 900}` |
 | "Macaulay and modified duration of a 5-year 8% bond yielding 8%." | `macaulay_duration`, `modified_duration` | `{"face_value": 1000, "coupon_rate": 0.08, "ytm": 0.08, "years_to_maturity": 5}` |
 | "Convexity of the same bond." | `convexity` | `{"face_value": 1000, "coupon_rate": 0.08, "ytm": 0.08, "years_to_maturity": 5}` |
-| "Price a bond with 2.25 years left and semiannual coupons." | `bond_price` | Rejected: fractional coupon periods are not supported by the coupon-date model |
+| "Price a bond with 2.25 years left and semiannual coupons." | `bond_price` | Rejected: fractional coupon periods are not supported by the coupon-date model; use the settlement-date functions instead |
+| "Price a 6% semiannual bond, face 1000, settled 2026-07-01, maturing 2028-10-01, at a 5% yield; give clean price and accrued interest." | `bond_price_on_date` | `{"face_value": 1000, "coupon_rate": 0.06, "settlement_date": "2026-07-01", "maturity_date": "2028-10-01", "ytm": 0.05, "coupons_per_year": 2}` |
+| "How much accrued interest has built up on an 8% semiannual bond settled 2026-07-01 and maturing 2026-10-01 under 30/360?" | `accrued_interest` | `{"face_value": 1000, "coupon_rate": 0.08, "settlement_date": "2026-07-01", "maturity_date": "2026-10-01", "coupons_per_year": 2, "day_count": "30/360"}` |
+| "A 6% semiannual bond maturing 2030-10-01 is quoted at a clean price of 1000 on settlement 2026-07-01: what is its YTM?" | `bond_ytm_on_date` | `{"clean_price": 1000, "face_value": 1000, "coupon_rate": 0.06, "settlement_date": "2026-07-01", "maturity_date": "2030-10-01", "coupons_per_year": 2}` |
+| "Modified duration and convexity of that bond at a 5% yield, settled 2026-07-01." | `modified_duration_on_date`, `convexity_on_date` | `{"face_value": 1000, "coupon_rate": 0.06, "ytm": 0.05, "settlement_date": "2026-07-01", "maturity_date": "2030-10-01", "coupons_per_year": 2}` |
 
 ## Financial ratios
 
@@ -62,6 +68,7 @@ decimals unless `rate_unit` is `"percent"`. Values are illustrative.
 | "Price 50, EPS 4: P/E?" | `pe_ratio` | `{"price_per_share": 50, "earnings_per_share": 4}` |
 | "Here is my income statement and balance sheet data: compute all ratios you can." | `financial_ratios` | `{"inputs": {"revenue": 1000, "cost_of_goods_sold": 600, "net_income": 120, "total_assets": 2000, "current_assets": 500, "current_liabilities": 250}}` -> ratios with missing inputs are listed under `skipped` |
 | "P/E 20 with 10% earnings growth: PEG?" | `peg_ratio` | `{"pe_ratio": 20, "earnings_growth_rate": 0.10}` |
+| "Here are the statements in percent terms: revenue 1000, COGS 600, price 50, EPS 4, earnings growth 10%." | `financial_ratios` | `{"inputs": {"revenue": 1000, "cost_of_goods_sold": 600, "price_per_share": 50, "earnings_per_share": 4, "earnings_growth_rate": 10}}`, `rate_unit: "percent"` (only `earnings_growth_rate` is converted to 0.10; amounts and P/E multiple are untouched) |
 
 ## Portfolio and risk
 

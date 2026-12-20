@@ -1,0 +1,9 @@
+name: Financial Research Assistant
+description: Orchestrate the Financial Calculator, Financial Statement Analyzer and Stock Comparison offline to run calculations, single-company analysis, company comparisons, historical performance and comprehensive evidence-backed research reports with strict JSON and verified Markdown output.
+icon: research
+tags:
+  - finance
+  - research
+  - orchestration
+  - evidence
+  - python

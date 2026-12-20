@@ -1,0 +1,16 @@
+{
+  "request_id": "synthetic-example-wacc-001",
+  "task_type": "financial_calculation",
+  "calculation": "wacc",
+  "inputs": {
+    "equity_value": 500.0,
+    "debt_value": 300.0,
+    "cost_of_equity": 0.1,
+    "cost_of_debt": 0.06,
+    "tax_rate": 0.25
+  },
+  "output": {
+    "format": "json",
+    "language": "en"
+  }
+}

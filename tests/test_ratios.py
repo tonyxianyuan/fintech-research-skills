@@ -210,3 +210,21 @@ def test_batch_rejects_unknown_inputs():
 def test_batch_requires_mapping():
     with pytest.raises(InputValidationError):
         financial_ratios([1, 2, 3])
+
+
+def test_batch_percent_mode_converts_only_earnings_growth_rate():
+    from financial_calculator import Calculator
+
+    inputs = dict(FULL_INPUTS)
+    inputs["earnings_growth_rate"] = 10  # 10% in percent mode
+    converted = Calculator.calculate("financial_ratios", {"inputs": inputs}, rate_unit="percent")
+    computed = converted["result"]["computed"]
+    # P/E = 50 / 4 = 12.5 is a multiple and is not converted; growth 10 -> 0.10 gives PEG 1.25.
+    assert computed["pe_ratio"] == pytest.approx(12.5, rel=REL)
+    assert computed["peg_ratio"] == pytest.approx(1.25, rel=REL)
+    assert converted["inputs"]["inputs"]["earnings_growth_rate"] == pytest.approx(0.10)
+    assert converted["inputs"]["rate_unit_applied"] == "percent"
+
+    # In decimal mode the same 10 is a 1000% growth rate, so PEG = 12.5 / (10 * 100).
+    literal = Calculator.calculate("financial_ratios", {"inputs": inputs})["result"]["computed"]
+    assert literal["peg_ratio"] == pytest.approx(0.0125, rel=REL)

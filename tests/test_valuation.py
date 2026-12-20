@@ -162,3 +162,56 @@ def test_ddm_validation():
         ddm([1.0, -0.5], 0.10, 0.04)
     with pytest.raises(InputValidationError):
         ddm([1.0], -1.5, 0.04)
+
+
+def test_dcf_mid_year_convention_reference():
+    flows = [100, 110, 121]
+    r, g = 0.10, 0.03
+    result = dcf(flows, r, terminal_growth_rate=g, mid_year_convention=True)
+    pv_explicit = sum(cf / (1 + r) ** (t - 0.5) for t, cf in enumerate(flows, start=1))
+    tv = 121 * 1.03 / (r - g)
+    pv_tv = tv / (1 + r) ** (len(flows) - 0.5)
+    assert result["result"]["pv_explicit_cash_flows"] == pytest.approx(pv_explicit, rel=REL)
+    assert result["result"]["pv_terminal_value"] == pytest.approx(pv_tv, rel=REL)
+    assert result["result"]["enterprise_value"] == pytest.approx(pv_explicit + pv_tv, rel=REL)
+    assert result["inputs"]["mid_year_convention"] is True
+    assert any("Mid-year convention" in item for item in result["assumptions"])
+
+    default = dcf(flows, r, terminal_growth_rate=g)
+    assert default["inputs"]["mid_year_convention"] is False
+    assert result["result"]["enterprise_value"] > default["result"]["enterprise_value"]
+
+
+def test_dcf_exit_multiple_mid_year_terminal_value_discounting():
+    flows = [100, 110, 121]
+    r = 0.10
+    result = dcf(
+        flows,
+        r,
+        exit_multiple=8.0,
+        terminal_metric=200.0,
+        mid_year_convention=True,
+    )
+    pv_tv = 1600.0 / 1.1 ** 2.5
+    assert result["result"]["pv_terminal_value"] == pytest.approx(pv_tv, rel=REL)
+
+
+def test_ddm_mid_year_convention_reference():
+    dividends = [1.0, 1.1]
+    r, g = 0.10, 0.04
+    result = ddm(dividends, r, g, mid_year_convention=True)
+    pv_explicit = 1.0 / 1.1 ** 0.5 + 1.1 / 1.1 ** 1.5
+    tv = 1.1 * 1.04 / (r - g)
+    pv_tv = tv / 1.1 ** 1.5
+    assert result["result"]["pv_explicit_dividends"] == pytest.approx(pv_explicit, rel=REL)
+    assert result["result"]["pv_terminal_value"] == pytest.approx(pv_tv, rel=REL)
+    assert result["result"]["value_per_share"] == pytest.approx(pv_explicit + pv_tv, rel=REL)
+    assert result["inputs"]["mid_year_convention"] is True
+    assert result["result"]["value_per_share"] > ddm(dividends, r, g)["result"]["value_per_share"]
+
+
+def test_mid_year_convention_must_be_boolean():
+    with pytest.raises(InputValidationError):
+        dcf([100], 0.10, terminal_growth_rate=0.02, mid_year_convention="yes")
+    with pytest.raises(InputValidationError):
+        ddm([1.0], 0.10, 0.04, mid_year_convention=1)

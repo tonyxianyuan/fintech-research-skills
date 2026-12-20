@@ -22,6 +22,14 @@ from .bond import (
     macaulay_duration,
     modified_duration,
 )
+from .bond_dated import (
+    accrued_interest,
+    bond_price_on_date,
+    bond_ytm_on_date,
+    convexity_on_date,
+    macaulay_duration_on_date,
+    modified_duration_on_date,
+)
 from .core import (
     AmbiguousSolutionError,
     CalculationError,
@@ -77,6 +85,7 @@ from .tvm import (
     growing_perpetuity_pv,
     irr,
     irr_candidates,
+    mirr,
     npv,
     perpetuity_pv,
     pv,
@@ -105,6 +114,7 @@ __all__ = [
     "npv",
     "irr",
     "irr_candidates",
+    "mirr",
     "annuity_pv",
     "annuity_fv",
     "annuity_payment",
@@ -128,6 +138,13 @@ __all__ = [
     "macaulay_duration",
     "modified_duration",
     "convexity",
+    # date-based bond valuation (settlement between coupon dates)
+    "accrued_interest",
+    "bond_price_on_date",
+    "bond_ytm_on_date",
+    "macaulay_duration_on_date",
+    "modified_duration_on_date",
+    "convexity_on_date",
     # financial ratios
     "gross_margin",
     "operating_margin",

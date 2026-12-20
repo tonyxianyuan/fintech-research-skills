@@ -1,0 +1,49 @@
+{
+  "companies": [
+    "AAA",
+    "0700.HK"
+  ],
+  "mode": "auto",
+  "comparison_currency": "USD",
+  "risk_free_rate": 0.04,
+  "options": {
+    "use_adjusted_close": false,
+    "annualization_periods": 252
+  },
+  "financial_data": {
+    "AAA": "aaa_financials.json",
+    "0700.HK": "hk0700_financials.json"
+  },
+  "market_data": {
+    "snapshots": "snapshots.csv",
+    "prices": {
+      "AAA": "aaa_prices.csv",
+      "0700.HK": "hk0700_prices.csv"
+    },
+    "benchmarks": {
+      "AAA": "aaa_benchmark_prices.csv"
+    },
+    "fx_rates": [
+      {
+        "source_currency": "HKD",
+        "target_currency": "USD",
+        "rate": 0.128,
+        "rate_date": "2025-12-31",
+        "source": "synthetic example rate, not market data"
+      }
+    ]
+  },
+  "licensing": [
+    {
+      "scope": "price_history",
+      "ticker": "AAA",
+      "source_name": "synthetic example data",
+      "source_url": null,
+      "license_name": "CC0 synthetic sample",
+      "usage_scope": "documentation and testing",
+      "redistribution_allowed": true,
+      "commercial_use_allowed": true,
+      "license_verified": true
+    }
+  ]
+}

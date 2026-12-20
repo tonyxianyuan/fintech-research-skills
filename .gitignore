@@ -31,6 +31,8 @@ GEMINI.md
 .github/copilot-instructions.md
 
 # Credentials, private API keys, and personal data - never commit
+description.docx
+*.docx
 .env
 .env.*
 *.env
@@ -63,3 +65,26 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Restricted / user-supplied financial data - never publish without verified rights
+# Real third-party annual reports stay local (optional integration tests only).
+/tests/fixtures/**/*.pdf
+/tests/fixtures/**/*.PDF
+/tests/fixtures/**/*.xlsx
+/tests/fixtures/**/*.XLSX
+/tests/fixtures/**/*.xls
+/tests/fixtures/**/*.csv
+/tests/fixtures/**/*.json
+# Golden extracted expectations are derived from those reports; keep local.
+/tests/golden/
+# Local user datasets placed at the repository root.
+/data/
+
+# Coverage and build artifacts
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.egg-info/
+build/
+dist/

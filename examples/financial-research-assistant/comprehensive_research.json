@@ -1,0 +1,56 @@
+{
+  "request_id": "synthetic-example-comprehensive-001",
+  "task_type": "comprehensive_research",
+  "companies": [
+    {
+      "ticker": "AAA",
+      "name": "Alpha Demo Inc.",
+      "market": "US",
+      "financial_report": "data/aaa_financials.json"
+    },
+    {
+      "ticker": "0700.HK",
+      "name": "Beta Demo Holdings Limited",
+      "market": "HK",
+      "financial_report": "data/hk0700_financials.json"
+    }
+  ],
+  "market_data": {
+    "snapshots": "data/snapshots.csv",
+    "prices": {
+      "AAA": "data/aaa_prices.csv",
+      "0700.HK": "data/hk0700_prices.csv"
+    },
+    "benchmarks": {
+      "AAA": "data/aaa_benchmark_prices.csv"
+    },
+    "fx_rates": [
+      {
+        "source_currency": "HKD",
+        "target_currency": "USD",
+        "rate": 0.128,
+        "rate_date": "2025-12-31",
+        "source": "synthetic example rate, not market data"
+      }
+    ],
+    "risk_free_rate": 0.04
+  },
+  "comparison_currency": "USD",
+  "licensing": [
+    {
+      "scope": "documentation_example",
+      "ticker": "AAA",
+      "source_name": "synthetic example dataset",
+      "source_url": null,
+      "license_name": "CC0-1.0 synthetic sample",
+      "usage_scope": "documentation and testing",
+      "redistribution_allowed": true,
+      "commercial_use_allowed": true,
+      "license_verified": true
+    }
+  ],
+  "output": {
+    "format": "markdown",
+    "language": "en"
+  }
+}
